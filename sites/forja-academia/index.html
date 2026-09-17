@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forja Academia</title>
+<meta name="description" content="Academia em Jaraguá do Sul: musculação, aulas coletivas e treino guiado. Projeto de demonstração de Matheus Cardozo e Silva.">
+<meta name="theme-color" content="#101214">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --preto:#0F1113;
+    --preto-2:#171A1D;
+    --preto-3:#212528;
+    --linha:#2C3134;
+    --gelo:#F1F3F4;
+    --gelo-2:#B8BFC3;
+    --gelo-3:#7E888D;
+    --lima:#C6F24E;
+    --lima-esc:#A8D82F;
+    --roxo:#7B5CE6;
+    --display:'Anton','Arial Black',sans-serif;
+    --sans:'DM Sans',system-ui,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;overflow-x:clip;background:var(--preto);color:var(--gelo);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--lima);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .env{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .barra{position:sticky;top:0;z-index:30;background:rgba(15,17,19,.96);border-bottom:1px solid var(--linha)}
+  .barra .env{display:flex;align-items:center;gap:18px;height:72px}
+  .marca{flex:none;text-decoration:none;line-height:1}
+  .marca b{font-family:var(--display);font-size:25px;letter-spacing:.03em;text-transform:uppercase;display:block}
+  .marca small{display:block;font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--lima);margin-top:5px}
+  .menu{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:500}
+  .menu a{text-decoration:none;color:var(--gelo-2)}
+  .menu a:hover{color:var(--lima)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:15px;padding:13px 22px;border-radius:7px;border:2px solid transparent;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .btn-lima{background:var(--lima);color:var(--preto)}
+  .btn-lima:hover{background:var(--lima-esc)}
+  .btn-contorno{border-color:var(--gelo-2);color:var(--gelo)}
+  .btn-contorno:hover{background:var(--gelo);color:var(--preto)}
+  .barra .btn{flex:none;padding:10px 17px;font-size:14px}
+  @media(max-width:900px){.menu{display:none}}
+
+  .capa{background:radial-gradient(70% 80% at 84% 10%, rgba(198,242,78,.13), rgba(198,242,78,0) 60%),var(--preto)}
+  .capa .env{padding-block:58px 56px}
+  .selo{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--lima);border:1px solid #3F4A22;border-radius:999px;padding:5px 14px;margin-bottom:20px}
+  .selo i{width:7px;height:7px;border-radius:50%;background:var(--lima)}
+  h1{font-family:var(--display);font-size:clamp(34px,5.6vw,62px);line-height:1;letter-spacing:.005em;text-transform:uppercase;margin:0 0 18px;max-width:15ch}
+  h1 span{color:var(--lima)}
+  .capa .lede{font-size:18px;color:var(--gelo-2);max-width:50ch;margin:0}
+  .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+  @media(max-width:700px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .numeros div{border-top:2px solid var(--lima);padding-top:12px}
+  .numeros b{display:block;font-family:var(--display);font-size:30px;line-height:1.05}
+  .numeros small{font-size:13px;color:var(--gelo-3)}
+
+  section{padding-block:62px}
+  .rotulo{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lima);margin:0 0 10px}
+  h2.tit{font-family:var(--display);font-size:clamp(26px,3.6vw,40px);line-height:1.08;text-transform:uppercase;margin:0 0 12px;max-width:20ch}
+  .intro{color:var(--gelo-2);max-width:58ch;margin:0 0 30px}
+
+  /* ---- planos ---- */
+  .interruptor{display:inline-flex;background:var(--preto-2);border:1px solid var(--linha);border-radius:999px;padding:4px;margin-bottom:26px}
+  .interruptor button{font:inherit;font-weight:700;font-size:14.5px;background:transparent;color:var(--gelo-2);border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
+  .interruptor button[aria-pressed="true"]{background:var(--lima);color:var(--preto)}
+  .interruptor .eco{font-size:12px;font-weight:700;color:var(--lima);margin-left:7px}
+  .interruptor button[aria-pressed="true"] .eco{color:var(--preto)}
+
+  .planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  @media(max-width:880px){.planos{grid-template-columns:minmax(0,1fr)}}
+  .plano{background:var(--preto-2);border:1.5px solid var(--linha);border-radius:16px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:12px}
+  .plano.destaque{border-color:var(--lima);position:relative}
+  .plano .tag{position:absolute;top:-11px;left:22px;background:var(--lima);color:var(--preto);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:5px}
+  .plano h3{font-family:var(--display);font-size:22px;text-transform:uppercase;margin:0}
+  .plano .preco{font-family:var(--display);font-size:38px;line-height:1;margin:0}
+  .plano .preco span{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--gelo-3)}
+  .plano .cheio{font-size:13.5px;color:var(--gelo-3);margin:-6px 0 0}
+  .plano ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+  .plano li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;color:var(--gelo-2)}
+  .plano li.nao{color:var(--gelo-3)}
+  .plano .btn{width:100%;margin-top:auto}
+
+  /* ---- grade de aulas ---- */
+  .fundo-2{background:var(--preto-2)}
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .filtros button{font:inherit;font-weight:600;font-size:14px;background:transparent;color:var(--gelo-2);border:1.5px solid var(--linha);border-radius:999px;padding:7px 15px;cursor:pointer}
+  .filtros button[aria-pressed="true"]{background:var(--gelo);color:var(--preto);border-color:var(--gelo)}
+  .rolagem{overflow-x:auto}
+  .grade{width:100%;border-collapse:separate;border-spacing:6px;min-width:660px}
+  .grade th{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gelo-3);padding-bottom:2px}
+  .grade th:first-child{width:56px}
+  .grade td{background:var(--preto-3);border-radius:9px;padding:9px 10px;height:54px;vertical-align:top}
+  .grade td.h{background:transparent;color:var(--gelo-3);font-size:13px;font-variant-numeric:tabular-nums;padding-top:12px}
+  .grade td.vazio{background:transparent}
+  .grade td b{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+  .grade td small{font-size:12px;color:var(--gelo-3)}
+  .grade td.apaga{opacity:.25}
+  .aula-forca{box-shadow:inset 3px 0 0 var(--lima)}
+  .aula-cardio{box-shadow:inset 3px 0 0 var(--roxo)}
+  .aula-luta{box-shadow:inset 3px 0 0 #E86F3F}
+  .dica-rolagem{font-size:12.5px;color:var(--gelo-3);margin:0 0 10px;display:none}
+  @media(max-width:760px){.dica-rolagem{display:block}}
+
+  .cartoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media(max-width:860px){.cartoes{grid-template-columns:minmax(0,1fr);gap:12px}}
+  .cartao{background:var(--preto-2);border:1px solid var(--linha);border-radius:16px;padding:22px 22px 19px}
+  .cartao h3{font-family:var(--display);font-size:20px;text-transform:uppercase;margin:0 0 7px}
+  .cartao p{margin:0;font-size:15px;color:var(--gelo-2)}
+
+  .matricula{background:var(--lima);color:var(--preto)}
+  .matricula .rotulo{color:#4E6414}
+  .matricula h2.tit{color:var(--preto)}
+  .matricula .intro{color:#3D4D18}
+  .grade-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;align-items:start}
+  @media(max-width:900px){.grade-form{grid-template-columns:minmax(0,1fr);gap:26px}}
+  .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .campos .largo{grid-column:1/-1}
+  @media(max-width:520px){.campos{grid-template-columns:minmax(0,1fr)}}
+  .campo label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4E6414;margin-bottom:6px}
+  .campo input,.campo select{font:inherit;font-size:15.5px;width:100%;padding:11px 13px;border:2px solid #A9CE45;border-radius:8px;background:#D7F776;color:var(--preto)}
+  .campo input::placeholder{color:#6B7F32}
+  .campo input:focus,.campo select:focus{border-color:var(--preto);outline:none}
+  .matricula .btn-preto{width:100%;margin-top:16px;background:var(--preto);color:var(--lima)}
+  .matricula .btn-preto:hover{background:#000}
+  .previa{background:#D7F776;border:2px solid #A9CE45;border-radius:14px;padding:20px}
+  .previa .tt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4E6414;margin:0 0 13px}
+  .balao{background:#fff;color:var(--preto);border-radius:10px 10px 10px 2px;padding:13px 15px;font-size:14.5px;line-height:1.5;white-space:pre-line}
+  .balao.vazio{background:#CDEE68;color:#5A6E27;font-style:italic}
+  .previa .nota{font-size:12.5px;color:#4E6414;margin:13px 0 0;line-height:1.55}
+
+  .duplo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+  @media(max-width:860px){.duplo{grid-template-columns:minmax(0,1fr);gap:24px}}
+  address{font-style:normal;color:var(--gelo-2);line-height:1.9;font-size:16px}
+  .horario{list-style:none;margin:0;padding:0}
+  .horario li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--linha);font-size:15.5px;color:var(--gelo-2)}
+  .horario li:first-child{border-top:0}
+
+  footer{border-top:1px solid var(--linha);padding:22px 0 26px;font-size:13.5px;color:var(--gelo-3)}
+  footer .env{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  .demo{background:#0A0C0D;color:var(--gelo-3);font-size:12.5px;padding:13px 18px;text-align:center;line-height:1.6}
+  .demo strong{color:var(--gelo)}
+  .demo a{color:var(--lima)}
+
+  @media(max-width:760px){
+    body{font-size:15.5px}
+    .env{padding:0 17px}
+    .barra .env{height:64px;gap:10px}
+    .marca b{font-size:22px}
+    .barra .btn{padding:9px 14px;font-size:13.5px}
+    .capa .env{padding-block:40px 40px}
+    .capa .lede{font-size:16.5px}
+    .numeros{margin-top:32px}
+    .numeros b{font-size:26px}
+    section{padding-block:44px}
+    .intro{margin-bottom:22px}
+    .plano,.cartao,.previa{padding:19px 18px 17px}
+  }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="#"><b>Forja</b><small>ACADEMIA</small></a>
+    <nav class="menu">
+      <a href="#planos">Planos</a>
+      <a href="#aulas">Aulas</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#onde">Onde fica</a>
+    </nav>
+    <a class="btn btn-lima" href="#matricula">Matricular</a>
+  </div>
+</header>
+
+<div class="capa">
+  <div class="env">
+    <p class="selo"><i></i>Primeira semana grátis, sem cartão</p>
+    <h1>Treino que cabe <span>na sua semana de verdade</span></h1>
+    <p class="lede">Aberto das 5h30 às 23h, com professor na sala o tempo todo. Se você só consegue vir às 6h da manhã ou às 22h, tem alguém aqui para orientar.</p>
+    <div class="acoes">
+      <a class="btn btn-lima" href="#planos">Ver planos</a>
+      <a class="btn btn-contorno" href="#aulas">Grade de aulas</a>
+    </div>
+    <div class="numeros">
+      <div><b>5h30</b><small>abre de segunda a sexta</small></div>
+      <div><b>1.200 m²</b><small>de área de treino</small></div>
+      <div><b>26</b><small>aulas coletivas por semana</small></div>
+      <div><b>0</b><small>taxa de matrícula</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="planos">
+  <div class="env">
+    <p class="rotulo">Planos</p>
+    <h2 class="tit">Sem taxa, sem pegadinha</h2>
+    <p class="intro">Todos os planos incluem musculação, aulas coletivas e avaliação física. A diferença está só no tempo de compromisso.</p>
+
+    <div class="interruptor" role="group" aria-label="Forma de pagamento">
+      <button type="button" data-modo="mensal" aria-pressed="true">Mensal</button>
+      <button type="button" data-modo="anual" aria-pressed="false">Anual<span class="eco">−25%</span></button>
+    </div>
+
+    <div class="planos" id="planos"></div>
+  </div>
+</section>
+
+<section class="fundo-2" id="aulas">
+  <div class="env">
+    <p class="rotulo">Aulas coletivas</p>
+    <h2 class="tit">Grade da semana</h2>
+    <p class="intro">Inclusas em todos os planos. Basta chegar 10 minutos antes — não precisa reservar.</p>
+
+    <div class="filtros" id="filtros" role="group" aria-label="Tipo de aula">
+      <button type="button" data-t="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-t="forca" aria-pressed="false">Força</button>
+      <button type="button" data-t="cardio" aria-pressed="false">Cardio</button>
+      <button type="button" data-t="luta" aria-pressed="false">Luta</button>
+    </div>
+
+    <p class="dica-rolagem">arraste a grade para o lado →</p>
+    <div class="rolagem">
+      <table class="grade" id="grade"></table>
+    </div>
+  </div>
+</section>
+
+<section id="estrutura">
+  <div class="env">
+    <p class="rotulo">Estrutura</p>
+    <h2 class="tit">O que você encontra aqui</h2>
+    <div class="cartoes">
+      <div class="cartao">
+        <h3>Professor na sala</h3>
+        <p>Sempre tem alguém circulando para corrigir execução e montar treino. Não é academia de catraca e boa sorte.</p>
+      </div>
+      <div class="cartao">
+        <h3>Treino no seu celular</h3>
+        <p>A ficha vai para o aplicativo com vídeo de cada exercício. Dá para acompanhar carga e evolução mês a mês.</p>
+      </div>
+      <div class="cartao">
+        <h3>Vestiário com armário</h3>
+        <p>Chuveiro quente, secador e armário com chave. Dá para vir direto do trabalho e sair pronto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="matricula" id="matricula">
+  <div class="env">
+    <p class="rotulo">Matrícula</p>
+    <h2 class="tit">Comece pela semana grátis</h2>
+    <p class="intro">Preencha e a mensagem sai pronta para o nosso WhatsApp. A gente confirma o horário da sua avaliação no mesmo dia.</p>
+    <div class="grade-form">
+      <div>
+        <div class="campos">
+          <div class="campo">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" type="text" placeholder="Como podemos te chamar">
+          </div>
+          <div class="campo">
+            <label for="f-plano">Plano de interesse</label>
+            <select id="f-plano">
+              <option>Semana grátis, quero experimentar</option>
+              <option>Essencial</option>
+              <option>Completo</option>
+              <option>Black</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-horario">Horário que você treinaria</label>
+            <select id="f-horario">
+              <option>Manhã cedo, antes das 8h</option>
+              <option>Meio do dia</option>
+              <option>Fim da tarde</option>
+              <option>Noite, depois das 20h</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-objetivo">Seu objetivo</label>
+            <select id="f-objetivo">
+              <option>Emagrecer</option>
+              <option>Ganhar massa</option>
+              <option>Condicionamento</option>
+              <option>Saúde e postura</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-preto" type="button" id="gerar">Gerar mensagem</button>
+      </div>
+      <div class="previa">
+        <p class="tt">Mensagem que será enviada</p>
+        <div class="balao vazio" id="balao">Preencha os campos ao lado e toque em “Gerar mensagem”.</div>
+        <p class="nota">Nesta demonstração a mensagem só aparece aqui. No site publicado, o botão abre o WhatsApp da academia com o texto já escrito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="onde">
+  <div class="env">
+    <div class="duplo">
+      <div>
+        <p class="rotulo">Onde fica</p>
+        <h2 class="tit">Nova Brasília</h2>
+        <address>
+          Rua Bernardo Dornbusch, 1420<br>
+          Nova Brasília · Jaraguá do Sul, SC<br>
+          CEP 89253-000<br>
+          Estacionamento gratuito para alunos
+        </address>
+      </div>
+      <div>
+        <p class="rotulo">Horário</p>
+        <ul class="horario">
+          <li><span>Segunda a sexta</span><span>05h30 — 23h</span></li>
+          <li><span>Sábado</span><span>08h — 14h</span></li>
+          <li><span>Domingo</span><span>09h — 12h</span></li>
+          <li><span>Feriados</span><span>09h — 12h</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="env">
+    <span>Forja Academia · Jaraguá do Sul, SC</span>
+    <span>Musculação e aulas coletivas</span>
+  </div>
+</footer>
+
+<div class="demo">Projeto de demonstração — academia fictícia, criada por <strong>Matheus Cardozo e Silva</strong>. Nomes e preços são ilustrativos. <a href="https://matheuszinhoo.github.io/portfolio-matheus/">Ver o portfólio</a></div>
+
+<script>
+(function(){
+  /* ---------- planos ---------- */
+  var planos = [
+    { nome:'Essencial', mensal:99, itens:[[1,'Musculação livre'],[1,'Avaliação física a cada 3 meses'],[0,'Aulas coletivas'],[0,'Acesso ao aplicativo de treino']] },
+    { nome:'Completo', mensal:139, destaque:true, itens:[[1,'Musculação livre'],[1,'Todas as aulas coletivas'],[1,'Avaliação física mensal'],[1,'Ficha no aplicativo']] },
+    { nome:'Black', mensal:189, itens:[[1,'Tudo do Completo'],[1,'Personal em grupo 2× por semana'],[1,'Armário exclusivo'],[1,'Convidado 1× por mês']] }
+  ];
+  var modo = 'mensal';
+
+  function pintaPlanos(){
+    document.getElementById('planos').innerHTML = planos.map(function(p){
+      var valor = modo === 'anual' ? Math.round(p.mensal * 0.75) : p.mensal;
+      var cheio = modo === 'anual'
+        ? '<p class="cheio">No plano mensal sai R$ ' + p.mensal + '. Economia de R$ ' + ((p.mensal - valor) * 12) + ' no ano.</p>'
+        : '<p class="cheio">Sem fidelidade. Cancela quando quiser.</p>';
+      return '<div class="plano' + (p.destaque ? ' destaque' : '') + '">' +
+        (p.destaque ? '<span class="tag">Mais escolhido</span>' : '') +
+        '<h3>' + p.nome + '</h3>' +
+        '<p class="preco">R$ ' + valor + '<span> /mês</span></p>' + cheio +
+        '<ul>' + p.itens.map(function(i){
+          return '<li' + (i[0] ? '' : ' class="nao"') + '>' +
+            (i[0]
+              ? '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.4 6.2 12 13.5 4" fill="none" stroke="#C6F24E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+              : '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="#7E888D" stroke-width="2" stroke-linecap="round"/></svg>') +
+            '<span>' + i[1] + '</span></li>';
+        }).join('') + '</ul>' +
+        '<a class="btn ' + (p.destaque ? 'btn-lima' : 'btn-contorno') + '" href="#matricula" data-plano="' + p.nome + '">Quero o ' + p.nome + '</a>' +
+        '</div>';
+    }).join('');
+  }
+  pintaPlanos();
+
+  document.querySelectorAll('.interruptor button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.interruptor button').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      modo = b.dataset.modo;
+      pintaPlanos();
+    });
+  });
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-plano]');
+    if (a) document.getElementById('f-plano').value = a.dataset.plano;
+  });
+
+  /* ---------- grade de aulas ---------- */
+  var horas = ['06:00','07:00','12:00','18:00','19:00','20:00'];
+  var dias = ['Seg','Ter','Qua','Qui','Sex'];
+  var aulas = {
+    '06:00': { Seg:['Funcional','forca'], Ter:['Spinning','cardio'], Qua:['Funcional','forca'], Qui:['Spinning','cardio'], Sex:['Circuito','forca'] },
+    '07:00': { Ter:['Pilates','forca'], Qui:['Pilates','forca'] },
+    '12:00': { Seg:['Express 30','cardio'], Qua:['Express 30','cardio'], Sex:['Express 30','cardio'] },
+    '18:00': { Seg:['Muay thai','luta'], Ter:['Jump','cardio'], Qua:['Muay thai','luta'], Qui:['Jump','cardio'], Sex:['Boxe','luta'] },
+    '19:00': { Seg:['Spinning','cardio'], Ter:['Funcional','forca'], Qua:['Spinning','cardio'], Qui:['Funcional','forca'] },
+    '20:00': { Ter:['Boxe','luta'], Qui:['Alongamento','forca'] }
+  };
+  var tipoSel = 'todas';
+
+  function pintaGrade(){
+    var html = '<tr><th></th>' + dias.map(function(d){ return '<th>' + d + '</th>'; }).join('') + '</tr>';
+    horas.forEach(function(h){
+      html += '<tr><td class="h">' + h + '</td>';
+      dias.forEach(function(d){
+        var a = aulas[h] && aulas[h][d];
+        if (!a){ html += '<td class="vazio"></td>'; return; }
+        var apaga = (tipoSel !== 'todas' && a[1] !== tipoSel) ? ' apaga' : '';
+        html += '<td class="aula-' + a[1] + apaga + '"><b>' + a[0] + '</b><small>50 min</small></td>';
+      });
+      html += '</tr>';
+    });
+    document.getElementById('grade').innerHTML = html;
+  }
+  pintaGrade();
+
+  document.querySelectorAll('#filtros button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#filtros button').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      tipoSel = b.dataset.t;
+      pintaGrade();
+    });
+  });
+
+  /* ---------- matrícula ---------- */
+  var balao = document.getElementById('balao');
+  document.getElementById('gerar').addEventListener('click', function(){
+    var nome = (document.getElementById('f-nome').value || '').trim();
+    if (!nome){
+      balao.className = 'balao vazio';
+      balao.textContent = 'Escreva o seu nome para eu montar a mensagem.';
+      document.getElementById('f-nome').focus();
+      return;
+    }
+    var plano = document.getElementById('f-plano').value;
+    var hora  = document.getElementById('f-horario').value.toLowerCase();
+    var obj   = document.getElementById('f-objetivo').value.toLowerCase();
+
+    var t = 'Oi, Forja! Meu nome é ' + nome + '.\n\n';
+    t += plano.indexOf('Semana grátis') === 0
+      ? 'Queria fazer a semana grátis para conhecer.\n'
+      : 'Tenho interesse no plano ' + plano + ' (' + (modo === 'anual' ? 'anual' : 'mensal') + ').\n';
+    t += 'Costumo treinar de ' + hora + '.\n';
+    t += 'Meu objetivo é ' + obj + '.\n\nObrigado!';
+
+    balao.className = 'balao';
+    balao.textContent = t;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale Auto Center</title>
+<meta name="description" content="Oficina mecânica em Jaraguá do Sul: revisão, freios, suspensão e injeção eletrônica. Projeto de demonstração de Matheus Cardozo e Silva.">
+<meta name="theme-color" content="#F4F5F6">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --fundo:#F4F5F6;
+    --branco:#FFFFFF;
+    --claro:#E7EAEC;
+    --tinta:#171B1E;
+    --tinta-2:#4F585F;
+    --tinta-3:#828D94;
+    --linha:#D8DDE1;
+    --azul:#1D4E77;
+    --azul-esc:#153A59;
+    --azul-claro:#E1EBF3;
+    --laranja:#D96B11;
+    --laranja-claro:#FBEADA;
+    --verde:#2E7D4F;
+    --verde-claro:#E2F1E8;
+    --display:'Oswald','Arial Narrow',Arial,sans-serif;
+    --sans:'Barlow',system-ui,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:74px}
+  body{margin:0;overflow-x:clip;background:var(--fundo);color:var(--tinta);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .env{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .barra{position:sticky;top:0;z-index:30;background:rgba(244,245,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  .barra .env{display:flex;align-items:center;gap:18px;height:70px}
+  .marca{flex:none;display:flex;align-items:center;gap:11px;text-decoration:none}
+  .marca .ic{width:36px;height:36px;border-radius:8px;background:var(--azul);display:grid;place-items:center;flex:none}
+  .marca b{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:.02em;text-transform:uppercase;line-height:1;display:block}
+  .marca small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--laranja);margin-top:3px}
+  .menu{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
+  .menu a{text-decoration:none;color:var(--tinta-2)}
+  .menu a:hover{color:var(--azul)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:var(--sans);font-weight:600;font-size:15px;padding:12px 21px;border-radius:6px;border:2px solid transparent;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .btn-laranja{background:var(--laranja);color:#fff}
+  .btn-laranja:hover{background:#B85A0B}
+  .btn-azul{background:var(--azul);color:#fff}
+  .btn-azul:hover{background:var(--azul-esc)}
+  .btn-contorno{border-color:var(--tinta);color:var(--tinta)}
+  .btn-contorno:hover{background:var(--tinta);color:#fff}
+  .barra .btn{flex:none;padding:10px 16px;font-size:14px}
+  @media(max-width:900px){.menu{display:none}}
+
+  .capa .env{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center;padding-block:54px 58px}
+  @media(max-width:900px){.capa .env{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:38px 42px}}
+  .selo{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--verde);background:var(--verde-claro);padding:5px 13px;border-radius:6px;margin-bottom:16px}
+  .selo i{width:7px;height:7px;border-radius:50%;background:var(--verde)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(31px,4.4vw,48px);line-height:1.1;text-transform:uppercase;letter-spacing:.005em;margin:0 0 16px;max-width:17ch;text-wrap:balance}
+  h1 span{color:var(--laranja)}
+  .capa .lede{font-size:18px;color:var(--tinta-2);max-width:48ch;margin:0}
+  .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+  .painel-cap{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:22px 22px 18px}
+  .painel-cap h2{font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase;margin:0 0 3px}
+  .painel-cap .sub{font-size:13.5px;color:var(--tinta-3);margin:0 0 16px}
+  .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kit div{background:var(--fundo);border:1px solid var(--linha);border-radius:9px;padding:12px 13px}
+  .kit b{display:block;font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1}
+  .kit small{font-size:12.5px;color:var(--tinta-3)}
+
+  .faixa{background:var(--tinta);color:#E4E8EA}
+  .faixa .env{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+  .faixa div{padding:19px 22px;border-right:1px solid #333B41}
+  .faixa div:last-child{border-right:0}
+  .faixa b{display:block;font-weight:600;font-size:15px}
+  .faixa small{font-size:12.5px;color:#93A0A8}
+  @media(max-width:840px){.faixa .env{grid-template-columns:repeat(2,minmax(0,1fr))}.faixa div:nth-child(2){border-right:0}.faixa div:nth-child(-n+2){border-bottom:1px solid #333B41}}
+  @media(max-width:440px){.faixa .env{grid-template-columns:minmax(0,1fr)}.faixa div{border-right:0;border-bottom:1px solid #333B41}.faixa div:last-child{border-bottom:0}}
+
+  section{padding-block:62px}
+  .rotulo{font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja);margin:0 0 9px}
+  h2.tit{font-family:var(--display);font-weight:600;font-size:clamp(25px,3.3vw,36px);line-height:1.15;text-transform:uppercase;margin:0 0 12px;max-width:22ch}
+  .intro{color:var(--tinta-2);max-width:58ch;margin:0 0 30px}
+
+  .servicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media(max-width:900px){.servicos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.servicos{grid-template-columns:minmax(0,1fr)}}
+  .srv{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:7px}
+  .srv h3{font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase;margin:0}
+  .srv p{margin:0;font-size:14.5px;color:var(--tinta-2);line-height:1.5}
+  .srv .pe{margin-top:auto;padding-top:13px;border-top:1px solid var(--claro);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .srv .tempo{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-3)}
+  .srv .val{font-family:var(--display);font-weight:600;font-size:19px;color:var(--azul);white-space:nowrap}
+  .srv .val small{display:block;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--tinta-3);text-align:right}
+
+  /* ---- agenda ---- */
+  .agenda-caixa{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:24px}
+  .dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:22px}
+  @media(max-width:620px){.dias{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .dia{background:var(--fundo);border:1.5px solid var(--linha);border-radius:10px;padding:11px 6px;text-align:center;cursor:pointer;font:inherit;transition:border-color .13s ease,background .13s ease}
+  .dia b{display:block;font-family:var(--display);font-weight:600;font-size:20px;line-height:1.1}
+  .dia small{display:block;font-size:12px;color:var(--tinta-3);text-transform:uppercase;letter-spacing:.06em}
+  .dia[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+  .dia[aria-pressed="true"] small{color:#BBD3E6}
+  .horas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+  @media(max-width:760px){.horas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:420px){.horas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .hora{background:var(--branco);border:1.5px solid var(--linha);border-radius:9px;padding:10px 4px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color .13s ease}
+  .hora:hover:not(:disabled){border-color:var(--laranja)}
+  .hora[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+  .hora:disabled{background:var(--claro);color:var(--tinta-3);cursor:not-allowed;text-decoration:line-through}
+  .legenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:13px;color:var(--tinta-3)}
+  .legenda span{display:inline-flex;align-items:center;gap:7px}
+  .legenda i{width:13px;height:13px;border-radius:4px;border:1.5px solid var(--linha);display:inline-block}
+  .legenda .ocupado i{background:var(--claro)}
+  .legenda .sel i{background:var(--laranja);border-color:var(--laranja)}
+
+  .fundo-claro{background:var(--claro)}
+  .cartoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media(max-width:860px){.cartoes{grid-template-columns:minmax(0,1fr);gap:12px}}
+  .cartao{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:22px 22px 19px}
+  .cartao h3{font-family:var(--display);font-weight:600;font-size:19px;text-transform:uppercase;margin:0 0 7px}
+  .cartao p{margin:0;font-size:15px;color:var(--tinta-2)}
+
+  .agendar{background:var(--tinta);color:#E4E8EA}
+  .agendar .rotulo{color:var(--laranja)}
+  .agendar h2.tit{color:#fff}
+  .agendar .intro{color:#93A0A8}
+  .grade-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;align-items:start}
+  @media(max-width:900px){.grade-form{grid-template-columns:minmax(0,1fr);gap:26px}}
+  .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .campos .largo{grid-column:1/-1}
+  @media(max-width:520px){.campos{grid-template-columns:minmax(0,1fr)}}
+  .campo label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#93A0A8;margin-bottom:6px}
+  .campo input,.campo select{font:inherit;font-size:15.5px;width:100%;padding:11px 13px;border:1.5px solid #333B41;border-radius:8px;background:#20262A;color:#EDF1F3}
+  .campo input::placeholder{color:#6B767D}
+  .campo input:focus,.campo select:focus{border-color:var(--laranja);outline:none}
+  .agendar .btn-laranja{width:100%;margin-top:16px}
+  .previa{background:#20262A;border:1.5px solid #333B41;border-radius:12px;padding:20px}
+  .previa .tt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--laranja);margin:0 0 13px}
+  .balao{background:#E7F3DF;color:#1A2B12;border-radius:10px 10px 10px 2px;padding:13px 15px;font-size:14.5px;line-height:1.5;white-space:pre-line}
+  .balao.vazio{background:#2A3136;color:#7F8C93;font-style:italic}
+  .previa .nota{font-size:12.5px;color:#7F8C93;margin:13px 0 0;line-height:1.55}
+
+  .duplo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+  @media(max-width:860px){.duplo{grid-template-columns:minmax(0,1fr);gap:24px}}
+  address{font-style:normal;color:var(--tinta-2);line-height:1.9;font-size:16px}
+  .horario{list-style:none;margin:0;padding:0}
+  .horario li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--linha);font-size:15.5px}
+  .horario li:first-child{border-top:0}
+  .horario span:last-child{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+
+  footer{border-top:1px solid var(--linha);padding:22px 0 26px;font-size:13.5px;color:var(--tinta-3)}
+  footer .env{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  .demo{background:var(--tinta);color:#93A0A8;font-size:12.5px;padding:13px 18px;text-align:center;line-height:1.6}
+  .demo strong{color:#fff}
+  .demo a{color:#F0A45E}
+
+  @media(max-width:760px){
+    body{font-size:15.5px}
+    .env{padding:0 17px}
+    .barra .env{height:62px;gap:10px}
+    .marca b{font-size:19px}
+    .barra .btn{padding:9px 13px;font-size:13.5px}
+    .capa .lede{font-size:16.5px}
+    section{padding-block:44px}
+    .intro{margin-bottom:22px}
+    .agenda-caixa,.painel-cap,.cartao,.previa{padding:18px 17px 16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="#">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="10" cy="10" r="2.4" fill="#D96B11"/><path d="M10 3v2.2M10 14.8V17M3 10h2.2M14.8 10H17" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span><b>Vale Auto</b><small>CENTER</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#agenda">Horários</a>
+      <a href="#confianca">Garantia</a>
+      <a href="#onde">Onde fica</a>
+    </nav>
+    <a class="btn btn-laranja" href="#agenda">Agendar revisão</a>
+  </div>
+</header>
+
+<div class="capa">
+  <div class="env">
+    <div>
+      <p class="selo"><i></i>Vagas abertas esta semana</p>
+      <h1>Orçamento <span>antes</span> de mexer no carro</h1>
+      <p class="lede">A gente avalia, manda o orçamento no WhatsApp com foto da peça e só começa depois do seu "pode fazer". Sem surpresa na hora de pagar.</p>
+      <div class="acoes">
+        <a class="btn btn-laranja" href="#agenda">Ver horários livres</a>
+        <a class="btn btn-contorno" href="#servicos">Serviços e preços</a>
+      </div>
+    </div>
+    <div class="painel-cap">
+      <h2>A oficina em números</h2>
+      <p class="sub">Unidade Vila Lenzi</p>
+      <div class="kit">
+        <div><b>4</b><small>elevadores</small></div>
+        <div><b>18 anos</b><small>de oficina</small></div>
+        <div><b>3 meses</b><small>de garantia na mão de obra</small></div>
+        <div><b>Scanner</b><small>injeção multimarcas</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="faixa">
+  <div class="env">
+    <div><b>Orçamento aprovado antes</b><small>Com foto da peça</small></div>
+    <div><b>Peça original ou similar</b><small>Você escolhe</small></div>
+    <div><b>Carro reserva</b><small>Para serviços de 1 dia</small></div>
+    <div><b>Leva e traz no Centro</b><small>Combinar na hora</small></div>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="env">
+    <p class="rotulo">Serviços</p>
+    <h2 class="tit">O que fazemos e quanto custa</h2>
+    <p class="intro">Valores de mão de obra para carro de passeio. Peças são orçadas à parte, e você aprova antes. Caminhonete e utilitário podem ter acréscimo.</p>
+    <div class="servicos">
+      <article class="srv">
+        <h3>Troca de óleo e filtros</h3>
+        <p>Óleo, filtro de óleo, de ar e de combustível. Inclui checagem de níveis e calibragem.</p>
+        <div class="pe"><span class="tempo">40 min</span><span class="val">R$ 90<small>mão de obra</small></span></div>
+      </article>
+      <article class="srv">
+        <h3>Revisão completa</h3>
+        <p>Checklist de 42 itens: freios, suspensão, correias, fluidos, bateria, pneus e scanner de injeção.</p>
+        <div class="pe"><span class="tempo">2h</span><span class="val">R$ 280<small>mão de obra</small></span></div>
+      </article>
+      <article class="srv">
+        <h3>Freios</h3>
+        <p>Troca de pastilhas e discos, sangria do sistema e regulagem do freio de mão.</p>
+        <div class="pe"><span class="tempo">1h30</span><span class="val">R$ 220<small>mão de obra</small></span></div>
+      </article>
+      <article class="srv">
+        <h3>Suspensão</h3>
+        <p>Amortecedores, batentes, bandejas e pivôs. Inclui teste de rodagem antes de liberar.</p>
+        <div class="pe"><span class="tempo">3h</span><span class="val">R$ 390<small>mão de obra</small></span></div>
+      </article>
+      <article class="srv">
+        <h3>Alinhamento e balanceamento</h3>
+        <p>Alinhamento computadorizado 3D das quatro rodas, com balanceamento e rodízio de pneus.</p>
+        <div class="pe"><span class="tempo">50 min</span><span class="val">R$ 130<small>fechado</small></span></div>
+      </article>
+      <article class="srv">
+        <h3>Injeção eletrônica</h3>
+        <p>Leitura de erro com scanner, limpeza de bicos e diagnóstico de luz de injeção acesa.</p>
+        <div class="pe"><span class="tempo">1h</span><span class="val">R$ 180<small>diagnóstico</small></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fundo-claro" id="agenda">
+  <div class="env">
+    <p class="rotulo">Agenda</p>
+    <h2 class="tit">Escolha o dia e a hora</h2>
+    <p class="intro">Horários riscados já estão ocupados. Escolha um livre e depois preencha seus dados — o carro fica pronto no mesmo dia na maioria dos serviços.</p>
+
+    <div class="agenda-caixa">
+      <div class="dias" id="dias" role="group" aria-label="Dias"></div>
+      <div class="horas" id="horas" role="group" aria-label="Horários"></div>
+      <div class="legenda">
+        <span class="livre"><i></i>Livre</span>
+        <span class="ocupado"><i></i>Ocupado</span>
+        <span class="sel"><i></i>Escolhido</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="confianca">
+  <div class="env">
+    <p class="rotulo">Garantia</p>
+    <h2 class="tit">Por que confiar o carro aqui</h2>
+    <div class="cartoes">
+      <div class="cartao">
+        <h3>Peça velha na sua mão</h3>
+        <p>Toda peça trocada é guardada e entregue junto com o carro. Se você não quiser, a gente descarta na sua frente.</p>
+      </div>
+      <div class="cartao">
+        <h3>3 meses de garantia</h3>
+        <p>Na mão de obra de qualquer serviço. Se o problema voltar dentro do prazo, refazemos sem cobrar de novo.</p>
+      </div>
+      <div class="cartao">
+        <h3>Nota fiscal sempre</h3>
+        <p>Com peças e serviços discriminados, para garantia da peça e para quem usa o carro no trabalho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="agendar">
+  <div class="env">
+    <p class="rotulo">Agendamento</p>
+    <h2 class="tit">Feche o horário</h2>
+    <p class="intro">Preencha e a mensagem sai pronta para o nosso WhatsApp, já com o dia e a hora que você escolheu.</p>
+    <div class="grade-form">
+      <div>
+        <div class="campos">
+          <div class="campo">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" type="text" placeholder="Como podemos te chamar">
+          </div>
+          <div class="campo">
+            <label for="f-carro">Carro</label>
+            <input id="f-carro" type="text" placeholder="Ex.: Onix 2019">
+          </div>
+          <div class="campo largo">
+            <label for="f-servico">Serviço</label>
+            <select id="f-servico">
+              <option>Troca de óleo e filtros</option>
+              <option>Revisão completa</option>
+              <option>Freios</option>
+              <option>Suspensão</option>
+              <option>Alinhamento e balanceamento</option>
+              <option>Injeção eletrônica</option>
+              <option>Não sei, preciso de diagnóstico</option>
+            </select>
+          </div>
+          <div class="campo largo">
+            <label for="f-obs">Algo que você já notou</label>
+            <input id="f-obs" type="text" placeholder="Barulho, luz acesa, puxando para o lado...">
+          </div>
+        </div>
+        <button class="btn btn-laranja" type="button" id="gerar">Gerar mensagem</button>
+      </div>
+      <div class="previa">
+        <p class="tt">Mensagem que será enviada</p>
+        <div class="balao vazio" id="balao">Escolha um horário na agenda, preencha os campos e toque em “Gerar mensagem”.</div>
+        <p class="nota">Nesta demonstração a mensagem só aparece aqui. No site publicado, o botão abre o WhatsApp da oficina com o texto já escrito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="onde">
+  <div class="env">
+    <div class="duplo">
+      <div>
+        <p class="rotulo">Onde fica</p>
+        <h2 class="tit">Vila Lenzi</h2>
+        <address>
+          Rua Exp. Antônio Carlos Ferreira, 850<br>
+          Vila Lenzi · Jaraguá do Sul, SC<br>
+          CEP 89252-300<br>
+          Pátio coberto para 12 carros
+        </address>
+      </div>
+      <div>
+        <p class="rotulo">Horário</p>
+        <ul class="horario">
+          <li><span>Segunda a sexta</span><span>07h30 — 18h</span></li>
+          <li><span>Sábado</span><span>08h — 12h</span></li>
+          <li><span>Domingo</span><span>Fechado</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="env">
+    <span>Vale Auto Center · Jaraguá do Sul, SC</span>
+    <span>Mecânica geral e injeção eletrônica</span>
+  </div>
+</footer>
+
+<div class="demo">Projeto de demonstração — oficina fictícia, criada por <strong>Matheus Cardozo e Silva</strong>. Nomes e preços são ilustrativos. <a href="https://matheuszinhoo.github.io/portfolio-matheus/">Ver o portfólio</a></div>
+
+<script>
+(function(){
+  var dias = [
+    { r:'Seg', d:'22', ocupados:['08:00','09:00','14:00'] },
+    { r:'Ter', d:'23', ocupados:['10:00','15:00'] },
+    { r:'Qua', d:'24', ocupados:['08:00','10:00','11:00','14:00','16:00'] },
+    { r:'Qui', d:'25', ocupados:['09:00'] },
+    { r:'Sex', d:'26', ocupados:['08:00','09:00','10:00','11:00','14:00','15:00'] }
+  ];
+  var horas = ['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
+
+  var elDias = document.getElementById('dias');
+  var elHoras = document.getElementById('horas');
+  var diaSel = 1, horaSel = null;
+
+  dias.forEach(function(d, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dia';
+    b.setAttribute('aria-pressed', i === diaSel ? 'true' : 'false');
+    b.innerHTML = '<b>' + d.d + '</b><small>' + d.r + '</small>';
+    b.addEventListener('click', function(){
+      diaSel = i; horaSel = null;
+      elDias.querySelectorAll('.dia').forEach(function(o, j){ o.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      pintaHoras();
+    });
+    elDias.appendChild(b);
+  });
+
+  function pintaHoras(){
+    var d = dias[diaSel];
+    elHoras.innerHTML = '';
+    horas.forEach(function(h){
+      var ocupado = d.ocupados.indexOf(h) > -1;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hora';
+      b.textContent = h;
+      b.disabled = ocupado;
+      b.setAttribute('aria-pressed', horaSel === h ? 'true' : 'false');
+      if (ocupado) b.setAttribute('aria-label', h + ' — ocupado');
+      b.addEventListener('click', function(){
+        horaSel = h;
+        elHoras.querySelectorAll('.hora').forEach(function(o){ o.setAttribute('aria-pressed', o.textContent === h ? 'true' : 'false'); });
+      });
+      elHoras.appendChild(b);
+    });
+  }
+  pintaHoras();
+
+  var balao = document.getElementById('balao');
+  document.getElementById('gerar').addEventListener('click', function(){
+    var nome  = (document.getElementById('f-nome').value || '').trim();
+    var carro = (document.getElementById('f-carro').value || '').trim();
+    var srv   = document.getElementById('f-servico').value;
+    var obs   = (document.getElementById('f-obs').value || '').trim();
+
+    if (!horaSel){
+      balao.className = 'balao vazio';
+      balao.textContent = 'Escolha um horário livre na agenda acima.';
+      document.getElementById('agenda').scrollIntoView();
+      return;
+    }
+    if (!nome || !carro){
+      balao.className = 'balao vazio';
+      balao.textContent = 'Preencha o seu nome e o carro para montar a mensagem.';
+      document.getElementById(nome ? 'f-carro' : 'f-nome').focus();
+      return;
+    }
+
+    var d = dias[diaSel];
+    var t = 'Bom dia, Vale Auto! Aqui é ' + nome + '.\n\n';
+    t += 'Queria agendar: ' + srv + '.\n';
+    t += 'Carro: ' + carro + '.\n';
+    t += 'Horário escolhido no site: ' + d.r + ', dia ' + d.d + ', às ' + horaSel + '.\n';
+    if (obs) t += 'Já notei: ' + obs + '.\n';
+    t += '\nObrigado!';
+
+    balao.className = 'balao';
+    balao.textContent = t;
+  });
+})();
+</script>
+</body>
+</html>

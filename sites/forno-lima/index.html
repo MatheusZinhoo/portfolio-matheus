@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forno Lima Pizzaria</title>
+<meta name="description" content="Pizzaria com delivery em Jaraguá do Sul. Peça direto pelo WhatsApp, sem comissão de aplicativo. Projeto de demonstração de Matheus Cardozo e Silva.">
+<meta name="theme-color" content="#1A1412">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --escuro:#161110;
+    --escuro-2:#211918;
+    --escuro-3:#2C2321;
+    --creme:#F6EFE6;
+    --creme-2:#D9CDBE;
+    --creme-3:#9C8D7E;
+    --linha:#3A2F2C;
+    --tomate:#D93A24;
+    --tomate-esc:#B32C19;
+    --manjericao:#6E9C3F;
+    --mostarda:#E0A43B;
+    --display:'Archivo Black','Arial Black',sans-serif;
+    --sans:'Barlow',system-ui,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;overflow-x:clip;background:var(--escuro);color:var(--creme);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--mostarda);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .env{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .barra{position:sticky;top:0;z-index:40;background:rgba(22,17,16,.96);border-bottom:1px solid var(--linha)}
+  .barra .env{display:flex;align-items:center;gap:18px;height:70px}
+  .marca{flex:none;display:flex;align-items:center;gap:11px;text-decoration:none}
+  .marca .disco{width:36px;height:36px;border-radius:50%;background:var(--tomate);display:grid;place-items:center;flex:none}
+  .marca b{font-family:var(--display);font-size:19px;letter-spacing:-.01em;line-height:1;display:block}
+  .marca small{display:block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--mostarda);margin-top:4px}
+  .menu{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
+  .menu a{text-decoration:none;color:var(--creme-2)}
+  .menu a:hover{color:var(--mostarda)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:15px;padding:12px 20px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .btn-tomate{background:var(--tomate);color:#fff}
+  .btn-tomate:hover{background:var(--tomate-esc)}
+  .btn-creme{border-color:var(--creme-2);color:var(--creme)}
+  .btn-creme:hover{background:var(--creme);color:var(--escuro)}
+  .abre-carrinho{flex:none;position:relative;background:var(--mostarda);color:var(--escuro);border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+  .abre-carrinho span{background:var(--escuro);color:var(--mostarda);border-radius:999px;padding:1px 7px;margin-left:6px;font-size:13px}
+  @media(max-width:900px){.menu{display:none}}
+
+  .capa{background:
+      radial-gradient(60% 70% at 78% 18%, rgba(217,58,36,.22), rgba(217,58,36,0) 62%),
+      var(--escuro)}
+  .capa .env{padding-block:60px 56px}
+  .selo{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--manjericao);border:1px solid #3F5A28;border-radius:999px;padding:5px 14px;margin-bottom:20px}
+  .selo i{width:7px;height:7px;border-radius:50%;background:var(--manjericao)}
+  h1{font-family:var(--display);font-size:clamp(32px,5.2vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;max-width:15ch;text-transform:uppercase}
+  h1 span{color:var(--tomate)}
+  .capa .lede{font-size:18px;color:var(--creme-2);max-width:50ch;margin:0}
+  .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+  .faixa{background:var(--tomate);color:#fff}
+  .faixa .env{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+  .faixa div{padding:18px 22px;border-right:1px solid rgba(255,255,255,.22)}
+  .faixa div:last-child{border-right:0}
+  .faixa b{display:block;font-weight:700;font-size:15px}
+  .faixa small{font-size:13px;color:#FBD9D3}
+  @media(max-width:840px){.faixa .env{grid-template-columns:repeat(2,minmax(0,1fr))}.faixa div:nth-child(2){border-right:0}.faixa div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.22)}}
+  @media(max-width:440px){.faixa .env{grid-template-columns:minmax(0,1fr)}.faixa div{border-right:0;border-bottom:1px solid rgba(255,255,255,.22)}.faixa div:last-child{border-bottom:0}}
+
+  section{padding-block:60px}
+  .rotulo{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mostarda);margin:0 0 10px}
+  h2.tit{font-family:var(--display);font-size:clamp(25px,3.4vw,36px);line-height:1.12;margin:0 0 12px;text-transform:uppercase;max-width:20ch}
+  .intro{color:var(--creme-2);max-width:58ch;margin:0 0 28px}
+
+  .abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .abas button{font:inherit;font-weight:600;font-size:14.5px;background:transparent;color:var(--creme-2);border:1.5px solid var(--linha);border-radius:999px;padding:8px 16px;cursor:pointer}
+  .abas button:hover{border-color:var(--creme-3)}
+  .abas button[aria-pressed="true"]{background:var(--creme);color:var(--escuro);border-color:var(--creme)}
+
+  .cardapio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media(max-width:760px){.cardapio{grid-template-columns:minmax(0,1fr)}}
+  .pizza{background:var(--escuro-2);border:1px solid var(--linha);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:9px}
+  .pizza .topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .pizza h3{font-family:var(--sans);font-weight:700;font-size:18px;margin:0}
+  .pizza .marca-veg{font-size:11.5px;font-weight:700;color:var(--manjericao);border:1px solid #3F5A28;border-radius:4px;padding:1px 6px;margin-left:7px;vertical-align:2px}
+  .pizza p{margin:0;font-size:14.5px;color:var(--creme-3);line-height:1.5}
+  .tamanhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:6px}
+  .tam{background:var(--escuro-3);border:1px solid var(--linha);border-radius:10px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font:inherit;color:var(--creme);text-align:left;transition:border-color .13s ease}
+  .tam:hover{border-color:var(--mostarda)}
+  .tam b{font-size:13.5px;font-weight:600;color:var(--creme-2)}
+  .tam em{font-style:normal;font-weight:700;font-size:15px}
+
+  /* ---- carrinho ---- */
+  .painel{position:fixed;inset:0;z-index:60;display:none}
+  .painel[data-aberto="true"]{display:block}
+  .veu{position:absolute;inset:0;background:rgba(10,7,6,.6)}
+  .gaveta{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--escuro-2);border-left:1px solid var(--linha);display:flex;flex-direction:column}
+  .gaveta header{padding:20px 22px 14px;border-bottom:1px solid var(--linha);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .gaveta h2{font-family:var(--display);font-size:19px;margin:0;text-transform:uppercase}
+  .fechar{background:none;border:0;color:var(--creme-2);font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+  .itens{flex:1;overflow-y:auto;padding:14px 22px}
+  .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:13px 0;border-top:1px solid var(--linha)}
+  .item:first-child{border-top:0}
+  .item b{font-weight:600;font-size:15px}
+  .item small{grid-column:1;font-size:13px;color:var(--creme-3)}
+  .item .preco{grid-row:1/3;align-self:center;font-weight:700;white-space:nowrap}
+  .qtd{grid-column:1;display:inline-flex;align-items:center;gap:10px;margin-top:5px}
+  .qtd button{width:26px;height:26px;border-radius:7px;border:1px solid var(--linha);background:var(--escuro-3);color:var(--creme);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+  .qtd span{font-variant-numeric:tabular-nums;min-width:16px;text-align:center}
+  .vazio{color:var(--creme-3);font-size:15px;padding:20px 0}
+  .gaveta footer{padding:16px 22px 22px;border-top:1px solid var(--linha)}
+  .linha-total{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0}
+  .linha-total.grande{font-family:var(--display);font-size:21px;padding-top:8px}
+  .campo{margin-bottom:11px}
+  .campo label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--creme-3);margin-bottom:5px}
+  .campo input,.campo select{font:inherit;font-size:15px;width:100%;padding:10px 12px;border:1px solid var(--linha);border-radius:9px;background:var(--escuro-3);color:var(--creme)}
+  .campo input::placeholder{color:#6E6059}
+  .campo input:focus,.campo select:focus{border-color:var(--mostarda);outline:none}
+  .gaveta .btn{width:100%;margin-top:6px}
+
+  .previa{margin-top:14px;background:var(--escuro-3);border:1px solid var(--linha);border-radius:12px;padding:14px}
+  .previa .tt{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mostarda);margin:0 0 10px}
+  .balao{background:#E7F3DF;color:#1A2B12;border-radius:10px 10px 10px 2px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-line}
+  .previa .nota{font-size:12px;color:var(--creme-3);margin:10px 0 0;line-height:1.5}
+
+  .entrega{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+  @media(max-width:860px){.entrega{grid-template-columns:minmax(0,1fr);gap:24px}}
+  .bairros{list-style:none;margin:0;padding:0}
+  .bairros li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--linha);font-size:15.5px}
+  .bairros li:first-child{border-top:0}
+  .bairros span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+  address{font-style:normal;color:var(--creme-2);line-height:1.9;font-size:16px}
+  .horario{list-style:none;margin:14px 0 0;padding:0;font-size:15.5px;color:var(--creme-2)}
+  .horario li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--linha)}
+
+  footer{border-top:1px solid var(--linha);padding:22px 0 26px;font-size:13.5px;color:var(--creme-3)}
+  footer .env{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  .demo{background:#0F0B0A;color:var(--creme-3);font-size:12.5px;padding:13px 18px;text-align:center;line-height:1.6}
+  .demo strong{color:var(--creme)}
+  .demo a{color:var(--mostarda)}
+
+  @media(max-width:760px){
+    body{font-size:15.5px}
+    .env{padding:0 17px}
+    .barra .env{height:62px;gap:10px}
+    .marca b{font-size:17px}
+    .abre-carrinho{padding:10px 13px;font-size:13.5px}
+    .capa .env{padding-block:40px 40px}
+    .capa .lede{font-size:16.5px}
+    section{padding-block:44px}
+    .gaveta header{padding:16px 17px 12px}
+    .itens{padding:12px 17px}
+    .gaveta footer{padding:14px 17px 18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="#">
+      <span class="disco"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="7.4" cy="7.6" r="1.5" fill="#fff"/><circle cx="12.6" cy="9.4" r="1.5" fill="#fff"/><circle cx="8.8" cy="13" r="1.5" fill="#fff"/></svg></span>
+      <span><b>Forno Lima</b><small>PIZZARIA</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#entrega">Entrega</a>
+      <a href="#onde">Onde fica</a>
+    </nav>
+    <button class="abre-carrinho" type="button" id="abrir">Meu pedido<span id="contador">0</span></button>
+  </div>
+</header>
+
+<div class="capa">
+  <div class="env">
+    <p class="selo"><i></i>Aberto hoje até 23h30</p>
+    <h1>Pizza de forno a lenha, <span>sem taxa de aplicativo</span></h1>
+    <p class="lede">Monte seu pedido aqui e ele chega pronto no nosso WhatsApp. O que a gente economiza de comissão volta como preço melhor pra você.</p>
+    <div class="acoes">
+      <a class="btn btn-tomate" href="#cardapio">Ver o cardápio</a>
+      <a class="btn btn-creme" href="#entrega">Consultar entrega</a>
+    </div>
+  </div>
+</div>
+
+<div class="faixa">
+  <div class="env">
+    <div><b>Forno a lenha</b><small>Massa de fermentação lenta</small></div>
+    <div><b>Entrega em 40 a 60 min</b><small>Jaraguá do Sul</small></div>
+    <div><b>Pix, cartão e dinheiro</b><small>Maquininha na entrega</small></div>
+    <div><b>Retirada com 10% off</b><small>Balcão em 25 minutos</small></div>
+  </div>
+</div>
+
+<section id="cardapio">
+  <div class="env">
+    <p class="rotulo">Cardápio</p>
+    <h2 class="tit">Escolha o tamanho e adicione</h2>
+    <p class="intro">Grande tem 8 fatias, broto tem 4. Toque no tamanho para colocar no pedido.</p>
+
+    <div class="abas" id="abas" role="group" aria-label="Categorias">
+      <button type="button" data-cat="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-cat="salgada" aria-pressed="false">Salgadas</button>
+      <button type="button" data-cat="especial" aria-pressed="false">Especiais</button>
+      <button type="button" data-cat="doce" aria-pressed="false">Doces</button>
+      <button type="button" data-cat="bebida" aria-pressed="false">Bebidas</button>
+    </div>
+
+    <div class="cardapio" id="grade"></div>
+  </div>
+</section>
+
+<section id="entrega">
+  <div class="env">
+    <div class="entrega">
+      <div>
+        <p class="rotulo">Entrega</p>
+        <h2 class="tit">Taxa por bairro</h2>
+        <p class="intro">Pedido mínimo de R$ 35 para entrega. Retirada no balcão tem 10% de desconto.</p>
+        <ul class="bairros">
+          <li><span>Centro</span><span>R$ 6</span></li>
+          <li><span>Vila Nova</span><span>R$ 7</span></li>
+          <li><span>Vila Lalau</span><span>R$ 8</span></li>
+          <li><span>Barra do Rio Cerro</span><span>R$ 12</span></li>
+          <li><span>Nova Brasília</span><span>R$ 8</span></li>
+          <li><span>Retirada no balcão</span><span>grátis</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rotulo">Como chega</p>
+        <h2 class="tit">Do forno até a porta</h2>
+        <p class="intro">Você monta o pedido aqui, confere o total com a taxa e envia. A gente confirma pelo WhatsApp e avisa quando sair para entrega. Nada de esperar sem saber.</p>
+        <p class="intro">Pizza grande leva cerca de 12 minutos no forno. Em noite de sexta e sábado, some uns 15 minutos na fila.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="onde">
+  <div class="env">
+    <div class="entrega">
+      <div>
+        <p class="rotulo">Onde fica</p>
+        <h2 class="tit">Balcão e retirada</h2>
+        <address>
+          Rua Joinville, 2140<br>
+          Vila Lalau · Jaraguá do Sul, SC<br>
+          CEP 89256-000<br>
+          Estacionamento na lateral
+        </address>
+      </div>
+      <div>
+        <p class="rotulo">Horário</p>
+        <ul class="horario">
+          <li><span>Segunda</span><span>Fechado</span></li>
+          <li><span>Terça a quinta</span><span>18h — 23h</span></li>
+          <li><span>Sexta e sábado</span><span>18h — 23h30</span></li>
+          <li><span>Domingo</span><span>18h — 22h30</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="env">
+    <span>Forno Lima Pizzaria · Jaraguá do Sul, SC</span>
+    <span>Delivery e retirada</span>
+  </div>
+</footer>
+
+<div class="demo">Projeto de demonstração — pizzaria fictícia, criada por <strong>Matheus Cardozo e Silva</strong>. Nomes e preços são ilustrativos. <a href="https://matheuszinhoo.github.io/portfolio-matheus/">Ver o portfólio</a></div>
+
+<div class="painel" id="painel" data-aberto="false" role="dialog" aria-modal="true" aria-label="Meu pedido">
+  <div class="veu" id="veu"></div>
+  <div class="gaveta">
+    <header>
+      <h2>Meu pedido</h2>
+      <button class="fechar" type="button" id="fechar" aria-label="Fechar">×</button>
+    </header>
+    <div class="itens" id="itens"><p class="vazio">Seu pedido está vazio. Escolha uma pizza no cardápio.</p></div>
+    <footer>
+      <div class="campo">
+        <label for="c-nome">Seu nome</label>
+        <input id="c-nome" type="text" placeholder="Para quem é o pedido">
+      </div>
+      <div class="campo">
+        <label for="c-bairro">Entrega</label>
+        <select id="c-bairro">
+          <option value="0">Retirar no balcão (10% off)</option>
+          <option value="6">Centro — R$ 6</option>
+          <option value="7">Vila Nova — R$ 7</option>
+          <option value="8">Vila Lalau — R$ 8</option>
+          <option value="8">Nova Brasília — R$ 8</option>
+          <option value="12">Barra do Rio Cerro — R$ 12</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="c-pag">Pagamento</label>
+        <select id="c-pag">
+          <option>Pix</option>
+          <option>Cartão na entrega</option>
+          <option>Dinheiro</option>
+        </select>
+      </div>
+      <div class="linha-total"><span>Subtotal</span><span id="t-sub">R$ 0</span></div>
+      <div class="linha-total" id="linha-ajuste" hidden><span id="t-ajuste-nome">Entrega</span><span id="t-ajuste">R$ 0</span></div>
+      <div class="linha-total grande"><span>Total</span><span id="t-total">R$ 0</span></div>
+      <button class="btn btn-tomate" type="button" id="enviar">Enviar pedido pelo WhatsApp</button>
+      <div class="previa" id="previa" hidden>
+        <p class="tt">Mensagem que será enviada</p>
+        <div class="balao" id="balao"></div>
+        <p class="nota">Nesta demonstração a mensagem só aparece aqui. No site publicado, este botão abre o WhatsApp da pizzaria com o pedido já escrito.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  var itens = [
+    ['salgada','Margherita','Molho de tomate, muçarela, tomate e manjericão fresco',[['Broto',36],['Grande',62]],true],
+    ['salgada','Calabresa','Calabresa fatiada, cebola e azeitona preta',[['Broto',34],['Grande',58]],false],
+    ['salgada','Portuguesa','Presunto, ovo, cebola, ervilha, azeitona e muçarela',[['Broto',38],['Grande',66]],false],
+    ['salgada','Frango com catupiry','Frango desfiado temperado e catupiry original',[['Broto',40],['Grande',70]],false],
+    ['especial','Pepperoni','Pepperoni italiano e muçarela de búfala',[['Broto',46],['Grande',82]],false],
+    ['especial','Quatro queijos','Muçarela, gorgonzola, parmesão e provolone',[['Broto',44],['Grande',78]],true],
+    ['especial','Vegetariana da casa','Abobrinha, berinjela, pimentão, cebola roxa e rúcula',[['Broto',42],['Grande',74]],true],
+    ['doce','Chocolate com morango','Chocolate ao leite e morango fresco',[['Broto',38],['Grande',66]],true],
+    ['doce','Banana com canela','Banana, açúcar, canela e leite condensado',[['Broto',34],['Grande',58]],true],
+    ['bebida','Refrigerante 2 L','Coca-Cola, Guaraná ou Fanta',[['2 litros',14]],false],
+    ['bebida','Suco natural 500 ml','Laranja, maracujá ou abacaxi com hortelã',[['500 ml',12]],false],
+    ['bebida','Cerveja long neck','Heineken ou Original, gelada',[['Long neck',11]],false]
+  ];
+
+  var grade = document.getElementById('grade');
+  var filtro = 'todas';
+
+  function brl(n){ return 'R$ ' + n.toLocaleString('pt-BR'); }
+
+  function pinta(){
+    grade.innerHTML = itens.filter(function(i){ return filtro === 'todas' || i[0] === filtro; }).map(function(i){
+      return '<article class="pizza"><div class="topo"><h3>' + i[1] +
+        (i[4] ? '<span class="marca-veg">veg</span>' : '') + '</h3></div>' +
+        '<p>' + i[2] + '</p><div class="tamanhos">' +
+        i[3].map(function(t){
+          return '<button class="tam" type="button" data-nome="' + i[1] + '" data-tam="' + t[0] + '" data-preco="' + t[1] + '">' +
+                 '<b>' + t[0] + '</b><em>' + brl(t[1]) + '</em></button>';
+        }).join('') + '</div></article>';
+    }).join('');
+  }
+  pinta();
+
+  document.querySelectorAll('#abas button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#abas button').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      filtro = b.dataset.cat;
+      pinta();
+    });
+  });
+
+  /* ---------- carrinho ---------- */
+  var pedido = [];
+  var painel = document.getElementById('painel');
+
+  function chave(n, t){ return n + '|' + t; }
+
+  function adiciona(nome, tam, preco){
+    var k = chave(nome, tam);
+    var achou = pedido.filter(function(p){ return p.k === k; })[0];
+    if (achou) achou.q++;
+    else pedido.push({ k:k, nome:nome, tam:tam, preco:preco, q:1 });
+    desenha();
+  }
+
+  function muda(k, d){
+    pedido = pedido.map(function(p){ if (p.k === k) p.q += d; return p; })
+                   .filter(function(p){ return p.q > 0; });
+    desenha();
+  }
+
+  function desenha(){
+    var caixa = document.getElementById('itens');
+    var qtdTotal = pedido.reduce(function(a,p){ return a + p.q; }, 0);
+    document.getElementById('contador').textContent = qtdTotal;
+
+    if (!pedido.length){
+      caixa.innerHTML = '<p class="vazio">Seu pedido está vazio. Escolha uma pizza no cardápio.</p>';
+    } else {
+      caixa.innerHTML = pedido.map(function(p){
+        return '<div class="item"><b>' + p.nome + '</b><small>' + p.tam + ' · ' + brl(p.preco) + ' cada</small>' +
+          '<span class="preco">' + brl(p.preco * p.q) + '</span>' +
+          '<span class="qtd"><button type="button" data-k="' + p.k + '" data-d="-1" aria-label="Menos um">−</button>' +
+          '<span>' + p.q + '</span>' +
+          '<button type="button" data-k="' + p.k + '" data-d="1" aria-label="Mais um">+</button></span></div>';
+      }).join('');
+    }
+    totaliza();
+  }
+
+  function totaliza(){
+    var sub = pedido.reduce(function(a,p){ return a + p.preco * p.q; }, 0);
+    var sel = document.getElementById('c-bairro');
+    var taxa = +sel.value;
+    var retirada = sel.selectedIndex === 0;
+    var ajuste = retirada ? -Math.round(sub * 0.1) : taxa;
+    var total = sub + ajuste;
+
+    document.getElementById('t-sub').textContent = brl(sub);
+    var linha = document.getElementById('linha-ajuste');
+    if (!sub){ linha.hidden = true; }
+    else {
+      linha.hidden = false;
+      document.getElementById('t-ajuste-nome').textContent = retirada ? 'Desconto de retirada' : 'Taxa de entrega';
+      document.getElementById('t-ajuste').textContent = (retirada ? '− ' : '+ ') + brl(Math.abs(ajuste));
+    }
+    document.getElementById('t-total').textContent = brl(Math.max(total, 0));
+    return { sub:sub, ajuste:ajuste, total:total, retirada:retirada, bairro:sel.options[sel.selectedIndex].text };
+  }
+
+  document.addEventListener('click', function(e){
+    var tam = e.target.closest('.tam');
+    if (tam){ adiciona(tam.dataset.nome, tam.dataset.tam, +tam.dataset.preco); return; }
+    var q = e.target.closest('.qtd button');
+    if (q){ muda(q.dataset.k, +q.dataset.d); }
+  });
+
+  document.getElementById('c-bairro').addEventListener('change', totaliza);
+  document.getElementById('abrir').addEventListener('click', function(){ painel.dataset.aberto = 'true'; });
+  document.getElementById('fechar').addEventListener('click', function(){ painel.dataset.aberto = 'false'; });
+  document.getElementById('veu').addEventListener('click', function(){ painel.dataset.aberto = 'false'; });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') painel.dataset.aberto = 'false'; });
+
+  document.getElementById('enviar').addEventListener('click', function(){
+    var previa = document.getElementById('previa');
+    var balao = document.getElementById('balao');
+    var nome = (document.getElementById('c-nome').value || '').trim();
+
+    if (!pedido.length){
+      previa.hidden = false;
+      balao.textContent = 'Seu pedido está vazio — escolha uma pizza primeiro.';
+      return;
+    }
+    if (!nome){
+      previa.hidden = false;
+      balao.textContent = 'Escreva o seu nome para eu montar o pedido.';
+      document.getElementById('c-nome').focus();
+      return;
+    }
+
+    var c = totaliza();
+    var t = 'Boa noite, Forno Lima! Aqui é ' + nome + '.\n\nMeu pedido:\n';
+    pedido.forEach(function(p){ t += p.q + '× ' + p.nome + ' (' + p.tam + ') — ' + brl(p.preco * p.q) + '\n'; });
+    t += '\nSubtotal: ' + brl(c.sub) + '\n';
+    t += c.retirada ? 'Vou retirar no balcão (−' + brl(Math.abs(c.ajuste)) + ')\n'
+                    : 'Entrega ' + c.bairro.split(' —')[0] + ': + ' + brl(c.ajuste) + '\n';
+    t += 'Total: ' + brl(Math.max(c.total, 0)) + '\n';
+    t += 'Pagamento: ' + document.getElementById('c-pag').value + '.';
+
+    previa.hidden = false;
+    balao.textContent = t;
+  });
+
+  desenha();
+})();
+</script>
+</body>
+</html>
