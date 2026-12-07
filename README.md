@@ -1,12 +1,38 @@
 # Portfólio — Matheus Cardozo e Silva
 
-Portfólio pessoal e dez sites de demonstração. HTML, CSS e JavaScript puro:
-sem framework, sem build, sem dependência além das fontes do Google Fonts.
-Qualquer arquivo abre com dois cliques.
+Portfólio pessoal e dez sites de demonstração.
+
+O portfólio é feito em React + Vite, com animações em GSAP (ScrollTrigger,
+SplitText), rolagem suave com Lenis e o campo de partículas do topo em WebGL2
+puro. O código-fonte fica em `_fonte/`; a raiz do repositório guarda só a build
+publicada. Os sites de demonstração continuam em HTML, CSS e JavaScript puro.
+
+## Mexer no portfólio
+
+```powershell
+cd _fonte
+npm install
+npm run dev        # abre em http://localhost:5173
+```
+
+Os textos (experiência, projetos, fluxos do trace) ficam todos em
+`_fonte/src/data.js`. Para publicar a versão nova:
+
+```powershell
+npm run publicar   # gera a build e copia para a raiz do repositório
+cd ..
+git add .
+git commit -m "o que mudou"
+git push
+```
+
+## Estrutura
 
 ```
 .
-├─ index.html              portfólio
+├─ _fonte/                 código do portfólio (React + Vite)
+├─ index.html, assets/     build publicada (gerada por npm run publicar)
+├─ shots/                  capturas dos sites usadas na galeria
 ├─ sites/                  cada pasta é um site independente
 │  ├─ casa-ipe/            Casa Ipê — salão de beleza
 │  ├─ forno-lima/          Forno Lima — pizzaria com delivery
@@ -46,19 +72,13 @@ endereço: `casa-ipe` gera `casa-ipe.netlify.app`.
 ## Publicar o portfólio no GitHub Pages
 
 Já está publicado em `https://matheuszinhoo.github.io/portfolio-matheus/`.
-Para atualizar:
-
-```powershell
-git add .
-git commit -m "o que mudou"
-git push
-```
+Veja "Mexer no portfólio" acima: `npm run publicar` e depois `git push`.
 
 ## O que trocar antes de divulgar
 
-Em `index.html`: WhatsApp (`5547996559713`, 2 lugares), e-mail, LinkedIn,
-GitHub e cidade já estão preenchidos. Revise a lista de ferramentas na seção
-`processo.md` e os prazos nas dúvidas.
+Contatos (WhatsApp, e-mail, LinkedIn, GitHub) ficam no topo de
+`_fonte/src/data.js`. Se mudar algum site de demonstração, refaça a captura
+dele em `_fonte/public/shots/` (imagem .webp de 800 px de largura).
 
 Nos sites de demonstração: nomes, endereços e preços são fictícios e estão
 marcados como tal na barra do rodapé. Conforme fechar trabalhos reais,
